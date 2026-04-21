@@ -1,0 +1,30 @@
+Stage 1
+python -m torch.distributed.run --standalone --nproc_per_node=2 \
+  runMantisDA_adapter_plus_orion_icl.py \
+  --prior_type ucr_uea_icl \
+  --prior_device cpu \
+  --batch_size 64 \
+  --micro_batch_size 1 \
+  --max_steps 20000 \
+  --lr 1.5e-5 \
+  --scheduler cosine_warmup \
+  --warmup_proportion 0.1 \
+  --gradient_clipping 1.0 \
+  --max_seq_len 300 \
+  --min_train_size 0.1 \
+  --max_train_size 0.9 \
+  --max_classes 10 \
+  --model_max_classes 10 \
+  --icl_k 10 \
+  --mantis_seq_len 512 \
+  --mantis_batch_size 512 \
+  --checkpoint_dir /home/hzf00006536/fjt/TIC—FS20260307/TIC-FS/code/DAMantisICL_FreezeICFromTIC-FM \
+  --dtype float32 \
+  --save_temp_every 10 \
+  --ucruea_task_type_probs 0,1,0 \
+  --ucruea_max_channels 5 \
+  --legacy_partial_init_checkpoint /home/hzf00006536/fjt/TIC—FS20260307/TIC-FS/code/MantisOriICL_FreezeICL/step-3000.ckpt \
+  
+  
+Stage 2: Resumed at step 5280
+python -m torch.distributed.run --standalone --nproc_per_node=2   runMantisDA_adapter_plus_orion_icl.py   --prior_type ucr_uea_icl   --prior_device cpu   --batch_size 64   --micro_batch_size 1   --max_steps 20000   --lr 1.5e-5   --scheduler cosine_warmup   --warmup_proportion 0.1   --gradient_clipping 1.0   --max_seq_len 150   --min_train_size 0.1   --max_train_size 0.9   --max_classes 10   --model_max_classes 10   --icl_k 10   --mantis_seq_len 512   --mantis_batch_size 512   --checkpoint_dir /home/hzf00006536/fjt/TIC—FS20260307/TIC-FS/code/DAMantisICL_FreezeICFromTIC-FM   --dtype float32   --save_temp_every 10   --ucruea_task_type_probs 0,1,0   --ucruea_max_channels 5   --legacy_partial_init_checkpoint /home/hzf00006536/fjt/TIC—FS20260307/TIC-FS/code/MantisOriICL_FreezeICL/step-3000.ckpt   --freeze_icl true   --no-freeze_loaded_non_adapter   --mantis_use_dual_axis   --mantis_use_channel_mask   --mantis_num_channels 10   --ucruea_min_channels 2
